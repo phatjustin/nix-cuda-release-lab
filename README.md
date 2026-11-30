@@ -27,6 +27,14 @@ in a separate derivation. The tests exercise its version, help, invalid options,
 and unexpected arguments without invoking a CUDA operation. They clear
 `LD_LIBRARY_PATH` to avoid accidentally relying on a developer's environment.
 
+The package exposes three useful entry points:
+
+| Command | Purpose | GPU required |
+| --- | --- | --- |
+| `nix build` | Compile and install the executable | No |
+| `nix flake check` | Build the package and run installed-output checks | No |
+| `nix run . -- --gpu-test` | Run the CUDA vector-add correctness test | NVIDIA GPU |
+
 The package uses CUDA 12.8 from the locked Nixpkgs revision. Nixpkgs handles
 fetching and patching the CUDA redistributables; this repository packages its
 own application, not a replacement CUDA toolkit. CUDA dependencies are unfree
