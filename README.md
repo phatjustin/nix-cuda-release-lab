@@ -41,6 +41,23 @@ own application, not a replacement CUDA toolkit. CUDA dependencies are unfree
 and allowed explicitly in `flake.nix`. The MIT license covers this repository's
 code, not NVIDIA's dependencies.
 
+## Update release metadata
+
+The repository includes a small updater for a real upstream project with
+GitHub releases. It downloads the latest release metadata and source archive,
+calculates a Nix-compatible SRI hash, and writes a reviewable JSON update:
+
+```sh
+python3 tools/update_release.py NVIDIA/cuda-python
+nix flake check --print-build-logs --no-update-lock-file
+```
+
+The updater uses GitHub's `/repos/OWNER/REPOSITORY/releases/latest` endpoint.
+It accepts stable semantic-version tags, writes atomically, is idempotent, and
+fails if an existing release's source archive changes under the same tag. The
+network request runs on the host, and the Nix build itself makes no release
+discovery request.
+
 ## Run the GPU correctness test
 
 On an x86_64 Linux host with an NVIDIA GPU and a suitable installed driver:
@@ -111,6 +128,8 @@ nix/package.nix            Build, installation, and installed-output test
 src/vector_add.cu          Small application with explicit diagnostics
 VERSION                    Application version, checked against the derivation
 tests/check_installed.py   Hardware-free executable checks
+tests/test_update_release.py Updater regression tests
+tools/update_release.py    GitHub release metadata updater
 .github/workflows/ci.yml   Linux build and installed-output checks
 docs/validation.md         What has actually been verified
 docs/roadmap.md            Deliberately deferred release automation

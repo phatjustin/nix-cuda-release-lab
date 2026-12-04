@@ -38,6 +38,14 @@
         program = "${package}/bin/cuda-vector-add";
       };
       checks.${system}.installed = package.passthru.tests.installed;
+      checks.${system}.update-tool-tests = pkgs.runCommand "update-release-tests" {
+        nativeBuildInputs = [ pkgs.python3 ];
+      } ''
+        cp -r ${./tools} tools
+        cp -r ${./tests} tests
+        python3 -m unittest discover -s tests -p 'test_*.py' -v
+        touch "$out"
+      '';
       formatter.${system} = pkgs.nixfmt;
     };
 }

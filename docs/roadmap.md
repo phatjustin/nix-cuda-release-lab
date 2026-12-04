@@ -9,6 +9,8 @@
 
 ## 2. Add a small release update tool
 
+Status: implemented in `tools/update_release.py` for GitHub-hosted projects.
+
 Choose one real upstream source with versioned releases. A Python tool should:
 
 1. Discover a release through a documented upstream endpoint.
